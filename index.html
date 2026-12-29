@@ -214,7 +214,7 @@ function hideTip(box) {
 function drawAll() { document.querySelectorAll('.trend .plot').forEach(drawPlot); }
 
 // The latest price move within the last 14 days: {c: date, w: price before, p: price now, new}, or null.
-// Read from the price history when there is one, else from the marks in prices.json.
+// Read from the price history when there is one, else from the change marks in the price list.
 function recent(it) {
   if (it.new) return {c: it.c, new: 1, p: it.p};
   if (!S.hist[hkey(it)]) return it.c ? {c: it.c, w: it.w, p: it.p} : null;
